@@ -160,7 +160,7 @@
             <ul>
               <li><strong>Filtro:</strong> apenas <code>tipo_atividade == "PROJETO"</code> com situação <code>CONCLUÍDA</code> (excluindo eventos e cursos rápidos).</li>
               <li><strong>Deduplicação:</strong> cada <code>id_atividade</code> é contado uma única vez, mesmo quando executado em múltiplos municípios/locais.</li>
-              <li><strong>Normalização:</strong> conversão para escala <code>0–10</code> pelas mesmas faixas com teto em 20 projetos.</li>
+              <li><strong>Normalização:</strong> conversão para escala <code>0–10</code> por faixas com teto em 30 projetos.</li>
             </ul>
           </article>
         </div>
@@ -170,18 +170,19 @@
           <table class="rubric-table">
             <thead>
               <tr>
-                <th>Quantidade de Projetos Concluídos</th>
-                <th>Nota Atribuída (0–10)</th>
+                <th>Nota (0–10)</th>
+                <th>Pesquisa (teto ≥ 20)</th>
+                <th>Extensão (teto ≥ 30)</th>
                 <th>Justificativa</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>0 projetos</td><td><strong>0</strong></td><td>Sem projetos concluídos registrados como coordenador</td></tr>
-              <tr><td>1 a 2 projetos</td><td><strong>4</strong></td><td>Início de atuação / abaixo da mediana (mediana = 3)</td></tr>
-              <tr><td>3 a 5 projetos</td><td><strong>6</strong></td><td>Faixa mediana da universidade</td></tr>
-              <tr><td>6 a 10 projetos</td><td><strong>8</strong></td><td>Produção acima da média</td></tr>
-              <tr><td>11 a 19 projetos</td><td><strong>9</strong></td><td>Alta produtividade (próximo ao percentil 95%)</td></tr>
-              <tr><td>20 ou mais projetos</td><td><strong>10</strong></td><td>Teto máximo (evita que outliers esmaguem a escala)</td></tr>
+              <tr><td><strong>0</strong></td><td>0 projetos</td><td>0 projetos</td><td>Sem projetos concluídos registrados como coordenador</td></tr>
+              <tr><td><strong>4</strong></td><td>1 a 2 projetos</td><td>1 a 2 projetos</td><td>Início de atuação / abaixo da mediana (mediana = 3)</td></tr>
+              <tr><td><strong>6</strong></td><td>3 a 5 projetos</td><td>3 a 5 projetos</td><td>Faixa mediana da universidade</td></tr>
+              <tr><td><strong>8</strong></td><td>6 a 10 projetos</td><td>6 a 14 projetos</td><td>Produção acima da média</td></tr>
+              <tr><td><strong>9</strong></td><td>11 a 19 projetos</td><td>15 a 29 projetos</td><td>Alta produtividade (próximo ao percentil 95%–99%)</td></tr>
+              <tr><td><strong>10</strong></td><td>20 ou mais projetos</td><td>30 ou mais projetos</td><td>Teto máximo (evita que outliers esmaguem a escala)</td></tr>
             </tbody>
           </table>
         </div>
