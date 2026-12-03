@@ -166,8 +166,8 @@ async function abrirDetalhes(siape) {
         <div class="detail-item"><span>Nota Docência (Peso 5)</span><strong>${fmt(d.nota_docencia, 4)}</strong></div>
         <div class="detail-item"><span>Postura / Atuação (2025)</span><strong>${fmt(d.media_postura, 2)} / ${fmt(d.media_atuacao, 2)}</strong></div>
         <div class="detail-item"><span>Turmas / Discentes (2025)</span><strong>${esc(d.qtd_turmas_avaliadas)} turmas • ${esc(d.total_discentes_avaliados)} alunos</strong></div>
-        <div class="detail-item"><span>Pesquisa Concluída (Peso 3)</span><strong>${esc(d.pesquisas_concluidas)} proj. → Nota ${fmt(d.nota_pesquisa, 1)}</strong></div>
-        <div class="detail-item"><span>Extensão Concluída (Peso 2)</span><strong>${esc(d.extensoes_concluidas)} proj. → Nota ${fmt(d.nota_extensao, 1)}</strong></div>
+        <div class="detail-item"><span>Pesquisa Concluída (Peso 4)</span><strong>${esc(d.pesquisas_concluidas)} proj. → Nota ${fmt(d.nota_pesquisa, 1)}</strong></div>
+        <div class="detail-item"><span>Extensão Concluída (Peso 1)</span><strong>${esc(d.extensoes_concluidas)} proj. → Nota ${fmt(d.nota_extensao, 1)}</strong></div>
         <div class="detail-item"><span>Classe Funcional</span><strong>${esc(d.classe_funcional)}</strong></div>
       </div>
     `;

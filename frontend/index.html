@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ranking de Docentes</title>
-  <link rel="stylesheet" href="/static/styles.css" />
+  <title>Ranking de Docentes — Avaliação Integrada</title>
+  
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/styles.css" /> 
 </head>
 <body>
   <header class="topbar">
@@ -97,8 +103,8 @@
                 <th>Docente</th>
                 <th>Lotação</th>
                 <th class="num">Docência (×5)</th>
-                <th class="num">Pesquisa (×3)</th>
-                <th class="num">Extensão (×2)</th>
+                <th class="num">Pesquisa (×4)</th>
+                <th class="num">Extensão (×1)</th>
                 <th class="num">Nota Final</th>
               </tr>
             </thead>
@@ -123,7 +129,7 @@
 
         <div class="formula-box">
           <span class="formula-label">Fórmula da Nota Final</span>
-          <code>Nota Final = (Nota Docência × 5 + Nota Pesquisa × 3 + Nota Extensão × 2) / 10</code>
+          <code>Nota Final = (Nota Docência × 5 + Nota Pesquisa × 4 + Nota Extensão × 1) / 10</code>
         </div>
 
         <div class="pillars-grid">
@@ -139,7 +145,7 @@
           </article>
 
           <article class="pillar">
-            <div class="pillar-badge">Peso 3 (30%)</div>
+            <div class="pillar-badge">Peso 4 (40%)</div>
             <h3>2. Pesquisa Concluída</h3>
             <ul>
               <li><strong>Filtro:</strong> apenas projetos com situação <code>FINALIZADO</code>.</li>
@@ -149,7 +155,7 @@
           </article>
 
           <article class="pillar">
-            <div class="pillar-badge">Peso 2 (20%)</div>
+            <div class="pillar-badge">Peso 1 (10%)</div>
             <h3>3. Extensão Concluída</h3>
             <ul>
               <li><strong>Filtro:</strong> apenas <code>tipo_atividade == "PROJETO"</code> com situação <code>CONCLUÍDA</code> (excluindo eventos e cursos rápidos).</li>
