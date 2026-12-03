@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ranking de Docentes</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Ranking de Docentes</h1>
+        <p class="subtitle">Avaliação integrada de Docência (2025), Pesquisa e Extensão</p>
+      </div>
+      <nav class="tabs" aria-label="Navegação principal">
+        <button class="tab-btn active" data-tab="ranking">Ranking &amp; Busca</button>
+        <button class="tab-btn" data-tab="metodologia">Metodologia</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPIs -->
+    <section class="kpis" aria-label="Resumo da base">
+      <div class="kpi-card">
+        <span class="kpi-label">Docentes no Ranking</span>
+        <strong class="kpi-value" id="kpi-total">—</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Média Nota Final</span>
+        <strong class="kpi-value" id="kpi-media">—</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Maior Nota Final</span>
+        <strong class="kpi-value" id="kpi-max">—</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Departamentos / Lotações</span>
+        <strong class="kpi-value" id="kpi-lotacoes">—</strong>
+      </div>
+    </section>
+
+    <!-- ABA 1: RANKING E BUSCA -->
+    <section id="tab-ranking" class="tab-panel active">
+      <div class="card filters-card">
+        <div class="filters-grid">
+          <div class="field field-search">
+            <label for="busca-nome">Pesquisar docente por nome</label>
+            <input
+              type="text"
+              id="busca-nome"
+              placeholder="Ex.: ELIZABEL, HELCIO, GILSON..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field">
+            <label for="filtro-lotacao">Lotação / Departamento</label>
+            <select id="filtro-lotacao">
+              <option value="">Todas as lotações</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filtro-formacao">Formação</label>
+            <select id="filtro-formacao">
+              <option value="">Todas</option>
+              <option value="DOUTORADO">Doutorado</option>
+              <option value="MESTRADO">Mestrado</option>
+              <option value="ESPECIALIZACAO">Especialização</option>
+              <option value="GRADUACAO">Graduação</option>
+            </select>
+          </div>
+
+          <div class="field field-actions">
+            <button id="btn-limpar" class="btn-secondary" type="button">Limpar filtros</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-header">
+          <span id="resultado-info">Carregando dados...</span>
+          <div class="pagination">
+            <button id="btn-anterior" class="btn-page" type="button" disabled>← Anterior</button>
+            <span id="pagina-info">Página 1</span>
+            <button id="btn-proximo" class="btn-page" type="button" disabled>Próxima →</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Posição</th>
+                <th>Docente</th>
+                <th>Lotação</th>
+                <th class="num">Docência (×5)</th>
+                <th class="num">Pesquisa (×3)</th>
+                <th class="num">Extensão (×2)</th>
+                <th class="num">Nota Final</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-corpo">
+              <tr>
+                <td colspan="7" class="empty-state">Carregando ranking...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: METODOLOGIA -->
+    <section id="tab-metodologia" class="tab-panel">
+      <div class="card methodology-card">
+        <h2>Metodologia de Cálculo da Nota Final</h2>
+        <p class="lead">
+          O ranking combina desempenho didático em sala de aula, produção em pesquisa e atuação em projetos de extensão,
+          todos padronizados na escala de <strong>0 a 10</strong> antes da média ponderada.
+        </p>
+
+        <div class="formula-box">
+          <span class="formula-label">Fórmula da Nota Final</span>
+          <code>Nota Final = (Nota Docência × 5 + Nota Pesquisa × 3 + Nota Extensão × 2) / 10</code>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <div class="pillar-badge">Peso 5 (50%)</div>
+            <h3>1. Docência (2025.1 e 2025.2)</h3>
+            <ul>
+              <li><strong>Recorte temporal:</strong> avaliações do ano completo de <strong>2025</strong> (períodos 1 e 2).</li>
+              <li><strong>Filtro de turma:</strong> apenas turmas com no mínimo <strong>5 discentes</strong> avaliadores.</li>
+              <li><strong>Nota da turma:</strong> média entre <em>Postura Profissional</em> e <em>Atuação Profissional</em>.</li>
+              <li><strong>Nota geral do docente:</strong> média ponderada pela quantidade de alunos (<code>qtd_discentes</code>) em cada turma.</li>
+            </ul>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-badge">Peso 3 (30%)</div>
+            <h3>2. Pesquisa Concluída</h3>
+            <ul>
+              <li><strong>Filtro:</strong> apenas projetos com situação <code>FINALIZADO</code>.</li>
+              <li><strong>Unicidade:</strong> contagem de projetos distintos por <code>id_projeto_pesquisa</code>.</li>
+              <li><strong>Normalização:</strong> conversão da contagem para escala <code>0–10</code> por faixas com teto em 20 projetos, evitando distorção por outliers extremos.</li>
+            </ul>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-badge">Peso 2 (20%)</div>
+            <h3>3. Extensão Concluída</h3>
+            <ul>
+              <li><strong>Filtro:</strong> apenas <code>tipo_atividade == "PROJETO"</code> com situação <code>CONCLUÍDA</code> (excluindo eventos e cursos rápidos).</li>
+              <li><strong>Deduplicação:</strong> cada <code>id_atividade</code> é contado uma única vez, mesmo quando executado em múltiplos municípios/locais.</li>
+              <li><strong>Normalização:</strong> conversão para escala <code>0–10</code> pelas mesmas faixas com teto em 20 projetos.</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3>Tabela de Pontuação por Faixas (Pesquisa e Extensão)</h3>
+        <div class="table-wrapper">
+          <table class="rubric-table">
+            <thead>
+              <tr>
+                <th>Quantidade de Projetos Concluídos</th>
+                <th>Nota Atribuída (0–10)</th>
+                <th>Justificativa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0 projetos</td><td><strong>0</strong></td><td>Sem projetos concluídos registrados como coordenador</td></tr>
+              <tr><td>1 a 2 projetos</td><td><strong>4</strong></td><td>Início de atuação / abaixo da mediana (mediana = 3)</td></tr>
+              <tr><td>3 a 5 projetos</td><td><strong>6</strong></td><td>Faixa mediana da universidade</td></tr>
+              <tr><td>6 a 10 projetos</td><td><strong>8</strong></td><td>Produção acima da média</td></tr>
+              <tr><td>11 a 19 projetos</td><td><strong>9</strong></td><td>Alta produtividade (próximo ao percentil 95%)</td></tr>
+              <tr><td>20 ou mais projetos</td><td><strong>10</strong></td><td>Teto máximo (evita que outliers esmaguem a escala)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="notes-box">
+          <h4>Critérios de Desempate e Tratamento de Ausentes</h4>
+          <ul>
+            <li>Docentes sem turmas avaliadas com ≥ 5 alunos em 2025 não recebem nota zero artificial e ficam fora do ranking.</li>
+            <li>Docentes sem projetos de pesquisa ou extensão concluídos recebem <code>0</code> nesses respectivos critérios.</li>
+            <li>Em caso de empate na Nota Final, ordena-se por: maior <strong>Nota Docência</strong>, maior quantidade de <strong>Pesquisas</strong>, maior quantidade de <strong>Extensões</strong> e maior <strong>Total de Discentes Avaliados</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DETALHES DO DOCENTE -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span id="modal-posicao" class="badge-rank">#1</span>
+          <h2 id="modal-nome">Nome do Docente</h2>
+          <p id="modal-lotacao" class="modal-sub"></p>
+        </div>
+        <button id="modal-fechar" class="btn-close" type="button" aria-label="Fechar">✕</button>
+      </div>
+      <div id="modal-conteudo" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
