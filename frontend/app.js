@@ -1,5 +1,6 @@
 const isLocalLiveServer =
-  (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") &&
+  (window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "localhost") &&
   window.location.port !== "8000";
 
 const API_BASE =
@@ -31,8 +32,12 @@ function fmt(num, digits = 2) {
 // Alternar abas (Ranking vs Metodologia)
 document.querySelectorAll(".tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+    document
+      .querySelectorAll(".tab-btn")
+      .forEach((b) => b.classList.remove("active"));
+    document
+      .querySelectorAll(".tab-panel")
+      .forEach((p) => p.classList.remove("active"));
     btn.classList.add("active");
     document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
   });
@@ -43,10 +48,18 @@ async function carregarEstatisticas() {
     const resp = await fetch(`${API_BASE}/estatisticas`);
     const data = await resp.json();
 
-    document.getElementById("kpi-total").textContent = data.total_docentes.toLocaleString("pt-BR");
-    document.getElementById("kpi-media").textContent = fmt(data.media_nota_final, 2);
-    document.getElementById("kpi-max").textContent = fmt(data.maior_nota_final, 2);
-    document.getElementById("kpi-lotacoes").textContent = data.total_lotacoes.toLocaleString("pt-BR");
+    document.getElementById("kpi-total").textContent =
+      data.total_docentes.toLocaleString("pt-BR");
+    document.getElementById("kpi-media").textContent = fmt(
+      data.media_nota_final,
+      2,
+    );
+    document.getElementById("kpi-max").textContent = fmt(
+      data.maior_nota_final,
+      2,
+    );
+    document.getElementById("kpi-lotacoes").textContent =
+      data.total_lotacoes.toLocaleString("pt-BR");
 
     const selectLotacao = document.getElementById("filtro-lotacao");
     data.lotacoes.forEach((lot) => {
@@ -74,7 +87,8 @@ async function carregarDocentes() {
   if (formacao) params.set("formacao", formacao);
 
   const tbody = document.getElementById("tabela-corpo");
-  tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Buscando docentes...</td></tr>';
+  tbody.innerHTML =
+    '<tr><td colspan="7" class="empty-state">Buscando docentes...</td></tr>';
 
   try {
     const resp = await fetch(`${API_BASE}/docentes?${params.toString()}`);
@@ -84,7 +98,8 @@ async function carregarDocentes() {
     atualizarPaginacao();
 
     if (!data.dados.length) {
-      tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Nenhum docente encontrado para os filtros aplicados.</td></tr>';
+      tbody.innerHTML =
+        '<tr><td colspan="7" class="empty-state">Nenhum docente encontrado para os filtros aplicados.</td></tr>';
       return;
     }
 
@@ -94,10 +109,10 @@ async function carregarDocentes() {
           d.posicao_ranking === 1
             ? "top1"
             : d.posicao_ranking === 2
-            ? "top2"
-            : d.posicao_ranking === 3
-            ? "top3"
-            : "";
+              ? "top2"
+              : d.posicao_ranking === 3
+                ? "top3"
+                : "";
 
         return `
           <tr class="clickable" data-siape="${esc(d.siape)}">
@@ -109,14 +124,17 @@ async function carregarDocentes() {
             <td>${esc(d.lotacao)}</td>
             <td class="num">
               <strong>${fmt(d.nota_docencia, 2)}</strong>
+              <br>
               <span class="sub-metric">${esc(d.qtd_turmas_avaliadas)} turmas • ${esc(d.total_discentes_avaliados)} alunos</span>
             </td>
             <td class="num">
               <strong>${fmt(d.nota_pesquisa, 1)}</strong>
+              <br>
               <span class="sub-metric">${esc(d.pesquisas_concluidas)} proj.</span>
             </td>
             <td class="num">
               <strong>${fmt(d.nota_extensao, 1)}</strong>
+              <br>
               <span class="sub-metric">${esc(d.extensoes_concluidas)} proj.</span>
             </td>
             <td class="num"><span class="score-pill">${fmt(d.nota_final, 2)}</span></td>
@@ -143,10 +161,12 @@ function atualizarPaginacao() {
 
   document.getElementById("resultado-info").textContent =
     `Exibindo ${inicio}–${fim} de ${currentTotal.toLocaleString("pt-BR")} docentes`;
-  document.getElementById("pagina-info").textContent = `Página ${paginaAtual} de ${totalPaginas}`;
+  document.getElementById("pagina-info").textContent =
+    `Página ${paginaAtual} de ${totalPaginas}`;
 
   document.getElementById("btn-anterior").disabled = currentOffset === 0;
-  document.getElementById("btn-proximo").disabled = currentOffset + PAGE_SIZE >= currentTotal;
+  document.getElementById("btn-proximo").disabled =
+    currentOffset + PAGE_SIZE >= currentTotal;
 }
 
 async function abrirDetalhes(siape) {
@@ -155,9 +175,11 @@ async function abrirDetalhes(siape) {
     if (!resp.ok) return;
     const d = await resp.json();
 
-    document.getElementById("modal-posicao").textContent = `#${d.posicao_ranking}`;
+    document.getElementById("modal-posicao").textContent =
+      `#${d.posicao_ranking}`;
     document.getElementById("modal-nome").textContent = d.nome;
-    document.getElementById("modal-lotacao").textContent = `${d.lotacao} • ${d.categoria}`;
+    document.getElementById("modal-lotacao").textContent =
+      `${d.lotacao} • ${d.categoria}`;
 
     document.getElementById("modal-conteudo").innerHTML = `
       <div class="detail-grid">
